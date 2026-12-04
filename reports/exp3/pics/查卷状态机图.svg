@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="411" viewBox="0 0 990 411" role="img" aria-labelledby="title desc">
+  <title id="title">查卷状态机图</title>
+  <desc id="desc">查卷申请提交成功后进入待处理。待处理可受理或驳回，已受理可完成或驳回。受理可以不填处理意见，驳回和完成必须填写。已驳回和已完成是审批终态。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#161616" stroke-width="1.1"/>
+    </marker>
+  </defs>
+  <rect width="990" height="411" fill="#fff"/>
+  <circle cx="56" cy="130" r="6" fill="#161616"/>
+  <g fill="none" stroke="#161616" stroke-width="1.1">
+    <rect x="181" y="96" width="151" height="68" rx="9"/>
+    <rect x="447" y="96" width="151" height="68" rx="9"/>
+    <rect x="754" y="96" width="151" height="68" rx="9"/>
+    <rect x="447" y="296" width="151" height="68" rx="9"/>
+  </g>
+  <g fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)">
+    <path d="M62 130 H179"/>
+    <path d="M332 130 H445"/>
+    <path d="M598 130 H752"/>
+    <path d="M257 164 V330 H445"/>
+    <path d="M522.5 164 V294"/>
+  </g>
+  <g fill="#161616" font-family="Source Han Sans CN, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400">
+    <g text-anchor="middle" font-size="21">
+      <text x="256.5" y="126">待处理</text>
+      <text x="522.5" y="126">已受理</text>
+      <text x="829.5" y="126">已完成</text>
+      <text x="522.5" y="326">已驳回</text>
+    </g>
+    <g text-anchor="middle" font-size="16">
+      <text x="256.5" y="149">状态码 0</text>
+      <text x="522.5" y="149">状态码 1</text>
+      <text x="829.5" y="149">状态码 3 · 终态</text>
+      <text x="522.5" y="349">状态码 2 · 终态</text>
+      <text x="120" y="118">提交成功</text>
+      <text x="389" y="118">受理</text>
+      <text x="389" y="152">处理意见可选</text>
+      <text x="675" y="118">完成</text>
+      <text x="675" y="152">处理意见必填</text>
+      <text x="353" y="318">驳回</text>
+      <text x="353" y="351">处理意见必填</text>
+    </g>
+    <g font-size="16">
+      <text x="539" y="222">驳回</text>
+      <text x="539" y="247">处理意见必填</text>
+    </g>
+  </g>
+</svg>

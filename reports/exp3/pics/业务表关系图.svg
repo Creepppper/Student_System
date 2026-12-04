@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="925" height="700" viewBox="0 0 925 700" role="img" aria-labelledby="title desc">
+  <title id="title">业务表关系图</title>
+  <desc id="desc">成绩管理系统的五张业务表及若依用户表。实线表示逻辑关联，各表间不设物理外键。查卷申请提交前按学生和考试核验成绩记录，虚线表示这项业务校验。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#161616" stroke-width="1.1"/>
+    </marker>
+  </defs>
+  <rect width="925" height="700" fill="#fff"/>
+  <g fill="none" stroke="#161616" stroke-width="1.1">
+    <path d="M380 110 H545 M202 166 V244 M573 166 V199 H324 V244"/>
+    <path d="M380 316 H545 M260 408 V502 M665 408 V502 M380 581 H545"/>
+    <rect x="113" y="34" width="267" height="132" rx="2"/>
+    <rect x="545" y="34" width="267" height="132" rx="2"/>
+    <rect x="113" y="244" width="267" height="164" rx="2"/>
+    <rect x="545" y="244" width="267" height="164" rx="2"/>
+    <rect x="113" y="502" width="267" height="164" rx="2"/>
+    <rect x="545" y="502" width="267" height="110" rx="2"/>
+    <path d="M113 72 H380 M545 72 H812 M113 282 H380 M545 282 H812 M113 540 H380 M545 540 H812"/>
+    <path d="M380 520 H459 V389 H543" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#161616" font-family="Source Han Sans CN, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400">
+    <g font-size="17">
+      <text x="127" y="59">sys_user</text>
+      <text x="559" y="59">stu_class_teacher</text>
+      <text x="127" y="269">stu_student</text>
+      <text x="559" y="269">stu_score</text>
+      <text x="127" y="527">stu_review</text>
+      <text x="559" y="527">stu_exam</text>
+    </g>
+    <g font-size="15" text-anchor="end">
+      <text x="366" y="59">若依用户</text>
+      <text x="798" y="59">班主任班级</text>
+      <text x="366" y="269">学生信息</text>
+      <text x="798" y="269">学生成绩</text>
+      <text x="366" y="527">查卷申请</text>
+      <text x="798" y="527">考试信息</text>
+    </g>
+    <g font-size="16">
+      <text x="127" y="115">user_id（主键）</text>
+      <text x="127" y="136">user_name</text>
+      <text x="559" y="94">id（主键）</text>
+      <text x="559" y="115">user_id</text>
+      <text x="559" y="136">grade, class_name（联合唯一）</text>
+      <text x="559" y="157">create_time</text>
+
+      <text x="127" y="306">id（主键）</text>
+      <text x="127" y="327">student_no（唯一）</text>
+      <text x="127" y="348">student_name</text>
+      <text x="127" y="369">grade, class_name</text>
+      <text x="127" y="390">user_id（可空、唯一）</text>
+      <text x="559" y="306">id（主键）</text>
+      <text x="559" y="327">student_id, exam_id（联合唯一）</text>
+      <text x="559" y="348">chinese, math, english</text>
+      <text x="559" y="369">physics, chemistry, biology</text>
+      <text x="559" y="390">absent_subjects</text>
+
+      <text x="127" y="564">id（主键）</text>
+      <text x="127" y="585">student_id, exam_id</text>
+      <text x="127" y="606">subject, status</text>
+      <text x="127" y="627">reason, reply</text>
+      <text x="127" y="648">create_time, update_time</text>
+      <text x="559" y="564">id（主键）</text>
+      <text x="559" y="585">exam_name, exam_time</text>
+    </g>
+    <g font-size="15">
+      <text x="390" y="130">1</text>
+      <text x="535" y="130" text-anchor="end">0..N</text>
+      <text x="462.5" y="101" text-anchor="middle">user_id</text>
+
+      <text x="191" y="186" text-anchor="end">0..1</text>
+      <text x="191" y="234" text-anchor="end">0..1</text>
+      <text x="213" y="211">user_id</text>
+
+      <text x="583" y="186">0..1</text>
+      <text x="335" y="234">0..N</text>
+      <text x="448.5" y="189" text-anchor="middle">grade, class_name</text>
+
+      <text x="390" y="336">1</text>
+      <text x="535" y="336" text-anchor="end">0..N</text>
+      <text x="462.5" y="306" text-anchor="middle">student_id</text>
+
+      <text x="250" y="428" text-anchor="end">1</text>
+      <text x="250" y="492" text-anchor="end">0..N</text>
+      <text x="271" y="459">student_id</text>
+
+      <text x="655" y="428" text-anchor="end">0..N</text>
+      <text x="655" y="492" text-anchor="end">1</text>
+      <text x="676" y="459">exam_id</text>
+
+      <text x="472" y="447">提交前校验成绩记录</text>
+      <text x="472" y="468">按学生与考试匹配</text>
+
+      <text x="390" y="601">0..N</text>
+      <text x="535" y="601" text-anchor="end">1</text>
+      <text x="462.5" y="571" text-anchor="middle">exam_id</text>
+
+    </g>
+  </g>
+</svg>

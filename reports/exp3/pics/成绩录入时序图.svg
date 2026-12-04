@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1527" height="1252" viewBox="0 0 1527 1252" role="img" aria-labelledby="title desc">
+  <title id="title">成绩录入时序图</title>
+  <desc id="desc">班主任新增成绩。表单校验失败时停止提交。后端通过 IStuScoreService 调用成绩服务实现。成绩服务按顺序校验 ID、学生、班主任所负责班级、考试及重复记录，再校验分数和缺考。校验失败时，Spring MVC 将业务异常交由 GlobalExceptionHandler 返回错误。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#161616" stroke-width="1.1"/>
+    </marker>
+    <mask id="lifelines" maskUnits="userSpaceOnUse" x="0" y="0" width="1527" height="1252">
+      <rect width="1527" height="1252" fill="#fff"/>
+      <rect x="86" y="178" width="10" height="20" fill="#000"/>
+      <rect x="590" y="268" width="10" height="20" fill="#000"/>
+      <rect x="1094" y="410" width="10" height="18" fill="#000"/>
+      <rect x="1094" y="476" width="10" height="18" fill="#000"/>
+      <rect x="1094" y="638" width="10" height="32" fill="#000"/>
+      <rect x="1094" y="925" width="10" height="17" fill="#000"/>
+      <rect x="1094" y="682" width="10" height="18" fill="#000"/>
+      <rect x="1094" y="748" width="10" height="18" fill="#000"/>
+      <rect x="1094" y="778" width="10" height="18" fill="#000"/>
+      <rect x="1094" y="844" width="10" height="18" fill="#000"/>
+      <rect x="86" y="907" width="10" height="20" fill="#000"/>
+      <rect x="590" y="1052" width="10" height="18" fill="#000"/>
+      <rect x="86" y="1139" width="10" height="20" fill="#000"/>
+      <rect x="758" y="1157" width="10" height="18" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="1527" height="1252" fill="#fff"/>
+  <g font-family="Source Han Sans CN, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#161616">
+    <g fill="none" stroke="#656565" stroke-width="0.9" stroke-dasharray="4 5" mask="url(#lifelines)">
+      <path d="M91 82 V1228"/>
+      <path d="M259 82 V1228"/>
+      <path d="M427 82 V1228"/>
+      <path d="M595 82 V1228"/>
+      <path d="M763 82 V1228"/>
+      <path d="M931 82 V1228"/>
+      <path d="M1099 82 V1228"/>
+      <path d="M1267 82 V1228"/>
+      <path d="M1435 82 V1228"/>
+    </g>
+    <rect x="14" y="25" width="154" height="57" rx="2" fill="white" stroke="#161616" stroke-width="1.1"/>
+    <text x="91" y="49" font-size="18" text-anchor="middle">班主任</text>
+    <text x="91" y="70" font-size="13" text-anchor="middle">成绩录入</text>
+    <rect x="182" y="25" width="154" height="57" rx="2" fill="white" stroke="#161616" stroke-width="1.1"/>
+    <text x="259" y="49" font-size="18" text-anchor="middle">成绩管理页面</text>
+    <text x="259" y="70" font-size="13" text-anchor="middle">score/index.vue</text>
+    <rect x="350" y="25" width="154" height="57" rx="2" fill="white" stroke="#161616" stroke-width="1.1"/>
+    <text x="427" y="49" font-size="18" text-anchor="middle">前端请求</text>
+    <text x="427" y="70" font-size="13" text-anchor="middle">score.js / request.js</text>
+    <rect x="518" y="25" width="154" height="57" rx="2" fill="white" stroke="#161616" stroke-width="1.1"/>
+    <text x="595" y="49" font-size="18" text-anchor="middle">全局异常处理器</text>
+    <text x="595" y="70" font-size="13" text-anchor="middle">GlobalExceptionHandler</text>
+    <rect x="686" y="25" width="154" height="57" rx="2" fill="white" stroke="#161616" stroke-width="1.1"/>
+    <text x="763" y="49" font-size="18" text-anchor="middle">成绩控制器</text>
+    <text x="763" y="70" font-size="13" text-anchor="middle">StuScoreController</text>
+    <rect x="854" y="25" width="154" height="57" rx="2" fill="white" stroke="#161616" stroke-width="1.1"/>
+    <text x="931" y="49" font-size="18" text-anchor="middle">成绩服务</text>
+    <text x="931" y="70" font-size="13" text-anchor="middle">StuScoreServiceImpl</text>
+    <rect x="1022" y="25" width="154" height="57" rx="2" fill="white" stroke="#161616" stroke-width="1.1"/>
+    <text x="1099" y="49" font-size="18" text-anchor="middle">数据范围服务</text>
+    <text x="1099" y="70" font-size="13" text-anchor="middle">StuScopeServiceImpl</text>
+    <rect x="1190" y="25" width="154" height="57" rx="2" fill="white" stroke="#161616" stroke-width="1.1"/>
+    <text x="1267" y="49" font-size="18" text-anchor="middle">数据访问</text>
+    <text x="1267" y="70" font-size="13" text-anchor="middle">业务 Mapper</text>
+    <rect x="1358" y="25" width="154" height="57" rx="2" fill="white" stroke="#161616" stroke-width="1.1"/>
+    <text x="1435" y="49" font-size="18" text-anchor="middle">数据库</text>
+    <text x="1435" y="70" font-size="13" text-anchor="middle">MySQL 8 / MariaDB 11.8</text>
+    <path d="M91 114 H257" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="175.0" y="108" font-size="14" text-anchor="middle">填写并提交新增表单</text>
+    <path d="M259 136 H284 V152 H261" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="290" y="138" font-size="14" text-anchor="start">submitForm()</text>
+    <text x="290" y="154" font-size="13" text-anchor="start">校验表单并转换缺考项</text>
+    <rect x="23" y="172" width="375" height="64" rx="0" fill="none" stroke="#161616" stroke-width="1.1"/>
+    <path d="M23 172 H76 V186 L69 193 H23" fill="none" stroke="#161616" stroke-width="1.1"/>
+    <text x="47" y="188" font-size="14" text-anchor="middle">break</text>
+    <text x="83" y="188" font-size="14" text-anchor="start">[表单校验失败]</text>
+    <path d="M259 223 H93" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="175.0" y="217" font-size="14" text-anchor="middle">停止提交，保留弹窗</text>
+    <path d="M259 264 H425" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="343.0" y="258" font-size="14" text-anchor="middle">addScore(payload)</text>
+    <path d="M427 287 H761" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="595.0" y="281" font-size="14" text-anchor="middle">POST /system/score</text>
+    <text x="774" y="309" font-size="12" text-anchor="start">@PreAuthorize 检查新增权限</text>
+    <path d="M763 343 H929" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="847.0" y="337" font-size="14" text-anchor="middle">insertStuScore(…)</text>
+    <text x="847" y="360" font-size="13" text-anchor="middle">通过 IStuScoreService</text>
+    <path d="M931 379 H956 V395 H933" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="962" y="381" font-size="14" text-anchor="start">validateStuScore(…)</text>
+    <text x="962" y="397" font-size="13" text-anchor="start">检查学生 ID 和考试 ID</text>
+    <path d="M931 425 H1265" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="1099.0" y="419" font-size="14" text-anchor="middle">selectStuStudentById(studentId)</text>
+    <path d="M1267 447 H1433" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="1351.0" y="441" font-size="14" text-anchor="middle">查询学生信息</text>
+    <path d="M1435 469 H1269" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="1351.0" y="463" font-size="14" text-anchor="middle">学生记录</text>
+    <path d="M1267 491 H933" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="1099.0" y="485" font-size="14" text-anchor="middle">返回学生记录</text>
+    <path d="M931 519 H1097" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="1015.0" y="513" font-size="14" text-anchor="middle">currentScope()</text>
+    <path d="M1099 541 H1265" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="1183.0" y="535" font-size="14" text-anchor="middle">按当前账号查询班级</text>
+    <path d="M1267 563 H1433" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="1351.0" y="557" font-size="14" text-anchor="middle">查询 stu_class_teacher</text>
+    <path d="M1435 585 H1269" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="1351.0" y="579" font-size="14" text-anchor="middle">班级分配记录</text>
+    <path d="M1267 607 H1101" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="1183.0" y="601" font-size="14" text-anchor="middle">返回班级分配记录</text>
+    <path d="M1099 629 H933" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="1015.0" y="623" font-size="14" text-anchor="middle">返回 StuScope</text>
+    <path d="M931 649 H956 V665 H933" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="962" y="651" font-size="14" text-anchor="start">allowsStudent(student)</text>
+    <text x="962" y="667" font-size="13" text-anchor="start">检查学生是否在负责班级</text>
+    <path d="M931 697 H1265" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="1099.0" y="691" font-size="14" text-anchor="middle">selectStuExamById(examId)</text>
+    <path d="M1267 719 H1433" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="1351.0" y="713" font-size="14" text-anchor="middle">查询考试信息</text>
+    <path d="M1435 741 H1269" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="1351.0" y="735" font-size="14" text-anchor="middle">考试记录</text>
+    <path d="M1267 763 H933" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="1099.0" y="757" font-size="14" text-anchor="middle">返回考试记录</text>
+    <path d="M931 793 H1265" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="1099.0" y="787" font-size="14" text-anchor="middle">selectStuScoreList(query) 查重</text>
+    <path d="M1267 815 H1433" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="1351.0" y="809" font-size="14" text-anchor="middle">按学生和考试查成绩</text>
+    <path d="M1435 837 H1269" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="1351.0" y="831" font-size="14" text-anchor="middle">成绩记录</text>
+    <path d="M1267 859 H933" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="1099.0" y="853" font-size="14" text-anchor="middle">返回匹配记录</text>
+    <path d="M931 879 H956 V895 H933" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="962" y="881" font-size="14" text-anchor="start">规范化缺考代码</text>
+    <text x="962" y="897" font-size="13" text-anchor="start">检查六科分数与精度</text>
+    <rect x="23" y="908" width="1481" height="310" rx="0" fill="none" stroke="#161616" stroke-width="1.1"/>
+    <path d="M23 908 H76 V922 L69 929 H23" fill="none" stroke="#161616" stroke-width="1.1"/>
+    <text x="47" y="924" font-size="14" text-anchor="middle">alt</text>
+    <text x="83" y="924" font-size="14" text-anchor="start">[业务校验通过]</text>
+    <path d="M931 944 H1265" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="1099.0" y="938" font-size="14" text-anchor="middle">stuScoreMapper.insertStuScore(…)</text>
+    <path d="M1267 966 H1433" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="1351.0" y="960" font-size="14" text-anchor="middle">INSERT INTO stu_score</text>
+    <path d="M1435 988 H1269" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="1351.0" y="982" font-size="14" text-anchor="middle">受影响行数</text>
+    <path d="M1267 1010 H933" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="1099.0" y="1004" font-size="14" text-anchor="middle">受影响行数</text>
+    <path d="M931 1032 H765" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="847.0" y="1026" font-size="14" text-anchor="middle">受影响行数</text>
+    <path d="M763 1064 H429" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="595.0" y="1058" font-size="14" text-anchor="middle">返回成功响应</text>
+    <path d="M427 1086 H261" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="343.0" y="1080" font-size="14" text-anchor="middle">提交成功</text>
+    <path d="M259 1108 H93" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="175.0" y="1102" font-size="14" text-anchor="middle">提示新增成功</text>
+    <path d="M259 1117 H284 V1133 H261" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="290" y="1119" font-size="14" text-anchor="start">关闭弹窗，getList()</text>
+    <path d="M23 1140 H1504" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4"/>
+    <text x="34" y="1158" font-size="14" text-anchor="start">[任一业务校验失败]</text>
+    <path d="M931 1171 H597" fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <text x="763.0" y="1165" font-size="14" text-anchor="middle">ServiceException 由 Spring MVC 转交</text>
+    <path d="M595 1193 H429" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="511.0" y="1187" font-size="14" text-anchor="middle">AjaxResult.error</text>
+    <path d="M427 1211 H261" fill="none" stroke="#161616" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="343.0" y="1205" font-size="14" text-anchor="middle">提示错误，保留表单</text>
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="811" viewBox="0 0 980 811" role="img" aria-labelledby="title desc">
+  <title id="title">成绩保存校验流程图</title>
+  <desc id="desc">新增与修改成绩共用后端校验。修改时先检查原记录及其数据范围，再校验学生、考试、重复记录、缺考代码和各科分数。所有检查通过后，调用成绩 Mapper 保存。任何业务校验失败都会抛出 ServiceException 并停止保存。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#161616" stroke-width="1.1"/>
+    </marker>
+  </defs>
+  <rect width="980" height="811" fill="#fff"/>
+  <g fill="none" stroke="#161616" stroke-width="1.1">
+    <rect x="220" y="28" width="280" height="42" rx="21"/>
+    <rect x="144" y="93" width="432" height="66" rx="2"/>
+    <rect x="144" y="183" width="432" height="61" rx="2"/>
+    <rect x="144" y="268" width="432" height="66" rx="2"/>
+    <rect x="144" y="358" width="432" height="66" rx="2"/>
+    <rect x="144" y="448" width="432" height="66" rx="2"/>
+    <rect x="144" y="538" width="432" height="148" rx="2"/>
+    <rect x="144" y="722" width="432" height="60" rx="30"/>
+    <rect x="744" y="358" width="198" height="66" rx="2"/>
+    <path d="M686 126 V612"/>
+  </g>
+  <g fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)">
+    <path d="M360 70 V91"/>
+    <path d="M360 159 V181"/>
+    <path d="M360 244 V266"/>
+    <path d="M360 334 V356"/>
+    <path d="M360 424 V446"/>
+    <path d="M360 514 V536"/>
+    <path d="M360 686 V720"/>
+    <path d="M576 126 H684"/>
+    <path d="M576 213 H684"/>
+    <path d="M576 301 H684"/>
+    <path d="M576 391 H742"/>
+    <path d="M576 481 H684"/>
+    <path d="M576 612 H684"/>
+  </g>
+  <g fill="#161616" font-family="Source Han Sans CN, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400">
+    <g text-anchor="middle" font-size="19">
+      <text x="360" y="56">进入成绩保存服务</text>
+      <text x="360" y="119">修改时先检查原记录</text>
+      <text x="360" y="208">检查必填标识</text>
+      <text x="360" y="294">核对学生、数据范围和考试</text>
+      <text x="360" y="384">检查同一学生、同一考试的成绩是否重复</text>
+      <text x="360" y="474">解析并规范化缺考科目代码</text>
+      <text x="360" y="565">逐科校验并处理成绩</text>
+      <text x="360" y="748">调用成绩 Mapper 保存</text>
+      <text x="843" y="385">停止保存并报错</text>
+    </g>
+    <g text-anchor="middle" font-size="16">
+      <text x="360" y="142">成绩 ID 必填，原记录存在且在可写范围内</text>
+      <text x="360" y="229">学生 ID 和考试 ID 均需提供</text>
+      <text x="360" y="317">先核对学生存在且可录入，再核对考试存在</text>
+      <text x="360" y="407">修改时排除当前成绩记录</text>
+      <text x="360" y="497">拒绝未知代码，合法代码去重后按科目顺序保存</text>
+      <text x="360" y="770">新增执行 INSERT，修改执行 UPDATE</text>
+      <text x="843" y="407">ServiceException</text>
+    </g>
+    <g font-size="16">
+      <text x="169" y="599">缺考科目</text>
+      <text x="302" y="599">仅接受空值或 0，统一记 0</text>
+      <text x="169" y="629">非缺考且留空</text>
+      <text x="302" y="629">按当前实现记 0</text>
+      <text x="169" y="659">非缺考且有分数</text>
+      <text x="302" y="659">范围为 0 至科目满分，最多两位小数</text>
+    </g>
+    <g font-size="15">
+      <text x="587" y="118">原记录未通过</text>
+      <text x="587" y="205">缺少标识</text>
+      <text x="587" y="293">任一检查失败</text>
+      <text x="587" y="383">存在重复</text>
+      <text x="587" y="473">代码无效</text>
+      <text x="587" y="604">任一科不合规</text>
+      <text x="373" y="709">六科均通过</text>
+    </g>
+  </g>
+</svg>

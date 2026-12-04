@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1238" height="699" viewBox="0 0 1238 699" role="img" aria-labelledby="title desc">
+  <title id="title">成绩统计调用关系图</title>
+  <desc id="desc">成绩统计页通过 StuScoreController 查询考试排名、指定学生的历次成绩单和班级平均分。学生端我的成绩单通过 selectMyTranscript 取得本人学生 ID 后复用 selectTranscript。四个服务入口都调用 IStuScopeService.currentScope 解析数据范围。selectTranscript 直接调用 prepare 处理本人各条成绩。排名、成绩单和班级平均分共用 loadExamDetails。该方法读取考试明细并计算总分和成绩完整性。只有六科齐全的记录参与排名。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#161616" stroke-width="1.15"/>
+    </marker>
+  </defs>
+  <rect width="1238" height="699" fill="#fff"/>
+  <g fill="none" stroke="#161616" stroke-width="1.15">
+    <rect x="29" y="26" width="252" height="63" rx="2"/>
+    <rect x="325" y="26" width="270" height="63" rx="2"/>
+    <rect x="642" y="26" width="236" height="63" rx="2"/>
+    <rect x="950" y="26" width="260" height="63" rx="2"/>
+
+    <rect x="29" y="126" width="252" height="69" rx="2"/>
+    <rect x="325" y="126" width="270" height="69" rx="2"/>
+    <rect x="642" y="126" width="236" height="69" rx="2"/>
+    <rect x="950" y="126" width="260" height="69" rx="2"/>
+
+    <rect x="29" y="230" width="252" height="91" rx="2"/>
+    <rect x="325" y="230" width="270" height="91" rx="2"/>
+    <rect x="642" y="230" width="236" height="91" rx="2"/>
+    <rect x="950" y="230" width="260" height="91" rx="2"/>
+
+    <rect x="29" y="365" width="252" height="84" rx="2"/>
+    <rect x="325" y="365" width="270" height="100" rx="2"/>
+    <rect x="648" y="365" width="256" height="84" rx="2"/>
+    <rect x="950" y="365" width="260" height="84" rx="2"/>
+
+    <rect x="430" y="494" width="335" height="64" rx="2"/>
+    <rect x="199" y="605" width="380" height="66" rx="2"/>
+    <rect x="610" y="605" width="387" height="66" rx="2"/>
+  </g>
+  <g fill="none" stroke="#161616" stroke-width="1.15" marker-end="url(#arrow)">
+    <path d="M155 89 V124"/>
+    <path d="M460 89 V124"/>
+    <path d="M760 89 V124"/>
+    <path d="M1080 89 V124"/>
+    <path d="M155 195 V228"/>
+    <path d="M460 195 V228"/>
+    <path d="M760 195 V228"/>
+    <path d="M1080 195 V228"/>
+    <path d="M642 275 H597"/>
+    <path d="M155 321 V363"/>
+    <path d="M460 321 V363"/>
+    <path d="M1080 321 V363"/>
+    <path d="M249 321 V336 H301 V471 H478 V492"/>
+    <path d="M570 321 V336 H619 V474 H565 V492"/>
+    <path d="M977 321 V336 H924 V471 H717 V492"/>
+    <path d="M501 558 V580 H389 V603"/>
+    <path d="M694 558 V580 H804 V603"/>
+  </g>
+  <g fill="#161616" font-family="Source Han Sans CN, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" text-anchor="middle">
+    <g font-size="19">
+      <text x="155" y="52">考试排名</text>
+      <text x="460" y="52">历次成绩单</text>
+      <text x="760" y="52">我的成绩单</text>
+      <text x="1080" y="52">班级平均分</text>
+
+      <text x="155" y="152">ranking(…)</text>
+      <text x="460" y="152">transcript(…)</text>
+      <text x="760" y="152">myTranscript()</text>
+      <text x="1080" y="152">classStat(…)</text>
+
+      <text x="155" y="256">查询指定范围的排名</text>
+      <text x="460" y="256">查询指定学生的历次成绩</text>
+      <text x="760" y="256">按登录账号定位学生</text>
+      <text x="1080" y="256">统计可查看班级的平均分</text>
+
+      <text x="155" y="389">按总分或单科排名</text>
+      <text x="460" y="386">读取历次成绩并补充名次</text>
+      <text x="776" y="389">四个服务入口共用数据范围</text>
+      <text x="1080" y="389">按年级和班级分组求均值</text>
+
+      <text x="597.5" y="520">共用方法 · 加载单场考试成绩</text>
+      <text x="389" y="631">查询成绩、学生和考试明细</text>
+      <text x="803.5" y="631">计算总分并标记六科是否齐全</text>
+    </g>
+    <g font-size="16">
+      <text x="155" y="74">getScoreRanking(…)</text>
+      <text x="460" y="74">getScoreTranscript(…)</text>
+      <text x="760" y="74">getMyScore()</text>
+      <text x="1080" y="74">getClassStat(…)</text>
+
+      <text x="155" y="177">GET /system/score/ranking</text>
+      <text x="460" y="177" font-size="13">GET /system/score/transcript/{studentId}</text>
+      <text x="760" y="177">GET /system/score/my</text>
+      <text x="1080" y="177">GET /system/score/classStat</text>
+
+      <text x="155" y="280">selectScoreRanking(…)</text>
+      <text x="460" y="280">selectTranscript(…)</text>
+      <text x="760" y="280">selectMyTranscript()</text>
+      <text x="1080" y="280">selectClassStat(…)</text>
+
+      <text x="155" y="302">核对可查范围，筛选年级或班级</text>
+      <text x="460" y="299" font-size="14">读取学生档案并核对查看范围</text>
+      <text x="460" y="314" font-size="12">StuStudentMapper.selectStuStudentById(…)</text>
+      <text x="760" y="302">校验学生角色和账号绑定</text>
+      <text x="1080" y="302">仅统计六科齐全的成绩</text>
+
+      <text x="155" y="417">StuScoreRanker.rank(…)</text>
+      <text x="155" y="438" font-size="14">仅六科齐全的成绩参与排名</text>
+      <text x="460" y="405">selectScoreDetailByStudent(…)</text>
+      <text x="460" y="422" font-size="14">prepare(detail) 计算总分和完整性</text>
+      <text x="460" y="439" font-size="14">rankByStudent(…) 计算两类名次</text>
+      <text x="460" y="456" font-size="14">六科齐全才显示年级、班级名次</text>
+      <text x="776" y="414" font-size="14">StuScopeServiceImpl.currentScope()</text>
+      <text x="776" y="436" font-size="14">按角色查询班主任班级或学生绑定</text>
+      <text x="1080" y="415">average(…)</text>
+      <text x="1080" y="435">统计总分和各科平均分</text>
+
+      <text x="597.5" y="542">loadExamDetails(examId)</text>
+      <text x="389" y="654">StuScoreMapper.selectScoreDetailByExam(…)</text>
+      <text x="803.5" y="654">prepare(…) → StuScoreRanker.total(…)</text>
+    </g>
+    <g font-size="14">
+      <text x="610" y="111">控制器 · StuScoreController</text>
+      <text x="610" y="217">业务实现 · StuScoreServiceImpl</text>
+      <text x="619" y="267">复用</text>
+      <text x="389" y="568">数据库查询</text>
+      <text x="809" y="568">逐条处理</text>
+    </g>
+  </g>
+</svg>

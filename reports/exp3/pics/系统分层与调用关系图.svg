@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1368" height="733" viewBox="0 0 1368 733" role="img" aria-labelledby="title desc">
+  <title id="title">成绩管理系统分层与调用关系图</title>
+  <desc id="desc">展示基础管理与个人信息、成绩与高考预估、查卷的前端、控制器、服务和数据库调用。成绩页面使用 api/system/score.js，查卷页面使用 api/system/review.js，学生查卷页还调用 getMyScore() 查询本人考试。高考预估页面位于 views/student/prediction/index.vue。JWT 过滤器经 TokenService 从 Valkey 读取会话。成绩控制器向成绩服务接口和高考预估服务分流。共享数据范围服务经学生和班主任班级 Mapper 访问关系数据库（MySQL 8 或 MariaDB 11.8）。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#161616" stroke-width="1.25"/>
+    </marker>
+  </defs>
+  <rect width="1368" height="733" fill="#fff"/>
+  <g fill="none" stroke="#161616" stroke-width="1.25">
+    <rect x="106" y="29" width="328" height="91" rx="2"/>
+    <rect x="458" y="29" width="360" height="91" rx="2"/>
+    <rect x="842" y="29" width="274" height="91" rx="2"/>
+
+    <rect x="501" y="153" width="274" height="62" rx="2"/>
+    <rect x="913" y="153" width="150" height="62" rx="2"/>
+
+    <rect x="106" y="249" width="328" height="104" rx="2"/>
+    <rect x="458" y="249" width="360" height="104" rx="2"/>
+    <rect x="842" y="249" width="274" height="104" rx="2"/>
+
+    <rect x="106" y="389" width="328" height="94" rx="2"/>
+    <rect x="458" y="389" width="174" height="94" rx="2"/>
+    <rect x="644" y="389" width="174" height="94" rx="2"/>
+    <rect x="842" y="389" width="274" height="94" rx="2"/>
+    <rect x="1136" y="389" width="210" height="94" rx="2"/>
+
+    <rect x="106" y="521" width="328" height="93" rx="2"/>
+    <rect x="458" y="521" width="174" height="93" rx="2"/>
+    <rect x="644" y="521" width="174" height="93" rx="2"/>
+    <rect x="842" y="521" width="274" height="93" rx="2"/>
+    <rect x="1136" y="521" width="210" height="93" rx="2"/>
+
+    <rect x="489" y="662" width="298" height="53" rx="2"/>
+  </g>
+  <g fill="none" stroke="#161616" stroke-width="1.25" marker-end="url(#arrow)">
+    <path d="M270 120 V136 H542 V151"/>
+    <path d="M638 120 V151"/>
+    <path d="M979 120 V136 H734 V151"/>
+    <path d="M775 184 H911"/>
+    <path d="M510 215 V236 H270 V247"/>
+    <path d="M638 215 V247"/>
+    <path d="M734 215 V232 H979 V247"/>
+
+    <path d="M270 353 V387"/>
+    <path d="M545 353 V387"/>
+    <path d="M731 353 V387"/>
+    <path d="M979 353 V387"/>
+
+    <path d="M270 483 V519"/>
+    <path d="M545 483 V519"/>
+    <path d="M731 483 V519"/>
+    <path d="M979 483 V519"/>
+    <path d="M1241 483 V519"/>
+
+    <path d="M270 614 V647 H510 V660"/>
+    <path d="M545 614 V660"/>
+    <path d="M731 614 V660"/>
+    <path d="M979 614 V637 H750 V660"/>
+    <path d="M1241 614 V651 H770 V660"/>
+  </g>
+  <g fill="#161616" font-family="Source Han Sans CN, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400">
+    <g text-anchor="end" font-size="20">
+      <text x="94" y="81">视图层</text>
+      <text x="94" y="191">请求入口</text>
+      <text x="94" y="297">控制层</text>
+      <text x="94" y="507">模型层</text>
+      <text x="94" y="696">存储</text>
+    </g>
+
+    <g text-anchor="middle">
+      <g font-size="21">
+        <text x="270" y="63">基础管理与学生个人信息</text>
+        <text x="638" y="63">成绩管理、统计与高考预估</text>
+        <text x="979" y="63">查卷管理与学生查卷</text>
+        <text x="638" y="178" font-size="18">JwtAuthenticationTokenFilter</text>
+        <text x="988" y="191">Valkey</text>
+        <text x="638" y="695">MySQL 8 / MariaDB 11.8</text>
+      </g>
+      <g font-size="17">
+        <text x="270" y="93">学生、考试、班主任班级、学生资料页</text>
+        <text x="638" y="93">成绩列表、统计、成绩单、预估页</text>
+        <text x="979" y="93">学生提交申请、班主任处理申请</text>
+        <text x="638" y="201">TokenService</text>
+
+        <text x="270" y="268" font-size="18">接收基础管理与个人资料请求</text>
+        <text x="270" y="286" font-size="16">StuStudentController</text>
+        <text x="270" y="303" font-size="16">StuExamController</text>
+        <text x="270" y="320" font-size="16">StuClassTeacherController</text>
+        <text x="270" y="337" font-size="16">StuMyProfileController</text>
+        <text x="638" y="290" font-size="18">分发成绩与预估请求</text>
+        <text x="638" y="313" font-size="17">StuScoreController</text>
+        <text x="979" y="290" font-size="18">接收查卷请求</text>
+        <text x="979" y="313" font-size="17">StuReviewController</text>
+
+        <text x="270" y="410" font-size="18">维护基础信息、查询个人资料</text>
+        <text x="270" y="433" font-size="17">IStuStudentService · IStuExamService</text>
+        <text x="270" y="453" font-size="17">IStuClassTeacherService</text>
+        <text x="270" y="473" font-size="17">StuMyProfileService</text>
+        <text x="545" y="420" font-size="18">维护成绩与计算统计</text>
+        <text x="545" y="443" font-size="17">IStuScoreService</text>
+        <text x="545" y="463" font-size="17">StuScoreServiceImpl</text>
+        <text x="731" y="431" font-size="18">计算高考预估</text>
+        <text x="731" y="454" font-size="17">StuPredictionService</text>
+        <text x="979" y="420" font-size="18">校验并处理查卷申请</text>
+        <text x="979" y="443" font-size="17">IStuReviewService</text>
+        <text x="979" y="463" font-size="17">StuReviewServiceImpl</text>
+        <text x="1241" y="420" font-size="18">确定当前用户数据范围</text>
+        <text x="1241" y="443" font-size="17">IStuScopeService</text>
+        <text x="1241" y="463" font-size="17">StuScopeServiceImpl</text>
+
+        <text x="270" y="541" font-size="18">读写基础数据与账号信息</text>
+        <text x="270" y="564" font-size="17">StuStudentMapper · StuExamMapper</text>
+        <text x="270" y="584" font-size="17">StuClassTeacherMapper</text>
+        <text x="270" y="604" font-size="17">SysUserMapper · SysRoleMapper</text>
+        <text x="545" y="541" font-size="18">读写成绩和关联数据</text>
+        <text x="545" y="564" font-size="17">StuScoreMapper</text>
+        <text x="545" y="584" font-size="17">StuStudentMapper</text>
+        <text x="545" y="604" font-size="17">StuExamMapper</text>
+        <text x="731" y="550" font-size="18">查询学生及历次成绩</text>
+        <text x="731" y="573" font-size="17">StuStudentMapper</text>
+        <text x="731" y="593" font-size="17">StuScoreMapper</text>
+        <text x="979" y="538" font-size="18">读写申请、查询对应成绩</text>
+        <text x="979" y="556" font-size="16">StuReviewMapper</text>
+        <text x="979" y="573" font-size="16">StuScoreMapper</text>
+        <text x="979" y="590" font-size="16">StuStudentMapper</text>
+        <text x="979" y="607" font-size="16">StuExamMapper</text>
+        <text x="1241" y="550" font-size="18">读取班级分配和账号绑定</text>
+        <text x="1241" y="573" font-size="17">StuClassTeacherMapper</text>
+        <text x="1241" y="593" font-size="17">StuStudentMapper</text>
+      </g>
+    </g>
+    <g font-size="16">
+      <text x="352" y="179" text-anchor="middle">Axios · utils/request.js</text>
+      <text x="352" y="199" text-anchor="middle">前端共用请求封装</text>
+      <text x="844" y="173" text-anchor="middle">读取会话</text>
+      <text x="628" y="235" text-anchor="end">/system/score</text>
+      <text x="990" y="236">/system/review</text>
+      <text x="554" y="376">常规成绩接口</text>
+      <text x="740" y="376">GET /myPrediction</text>
+      <text x="1241" y="376" text-anchor="middle">成绩、预估、查卷等共用</text>
+    </g>
+  </g>
+</svg>

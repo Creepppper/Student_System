@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="934" viewBox="0 0 970 934" role="img" aria-labelledby="title desc">
+  <title id="title">排名算法流程图</title>
+  <desc id="desc">考试排名请求先校验参数和数据范围，再按选定年级或班级筛选考试成绩。只有六科齐全的记录参与排名。按总分或指定科目降序排列，同分按学号升序展示；同分沿用上一条记录的名次，异分按当前位置赋名次。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#161616" stroke-width="1.1"/>
+    </marker>
+  </defs>
+  <rect width="970" height="934" fill="#fff"/>
+  <g fill="none" stroke="#161616" stroke-width="1.1">
+    <rect x="294" y="24" width="252" height="38" rx="19"/>
+    <path d="M420 84 L637 118 L420 152 L203 118 Z"/>
+    <rect x="748" y="97" width="190" height="43" rx="21.5"/>
+    <rect x="205" y="176" width="430" height="62" rx="2"/>
+    <rect x="205" y="261" width="430" height="72" rx="2"/>
+    <rect x="205" y="356" width="430" height="57" rx="2"/>
+    <path d="M420 439 L602 469 L420 499 L238 469 Z"/>
+    <rect x="736" y="447" width="202" height="44" rx="22"/>
+    <rect x="205" y="523" width="430" height="61" rx="2"/>
+    <path d="M420 608 L602 638 L420 668 L238 638 Z"/>
+    <path d="M420 693 L641 731 L420 769 L199 731 Z"/>
+    <rect x="147" y="807" width="218" height="59" rx="2"/>
+    <rect x="475" y="807" width="218" height="59" rx="2"/>
+    <path d="M256 866 V896 H584 V866"/>
+  </g>
+  <g fill="none" stroke="#161616" stroke-width="1.1" marker-end="url(#arrow)">
+    <path d="M420 62 V82"/>
+    <path d="M637 118 H746"/>
+    <path d="M420 152 V174"/>
+    <path d="M420 238 V259"/>
+    <path d="M420 333 V354"/>
+    <path d="M420 413 V437"/>
+    <path d="M602 469 H734"/>
+    <path d="M420 499 V521"/>
+    <path d="M420 584 V606"/>
+    <path d="M238 638 H73 V469 H236"/>
+    <path d="M420 668 V691"/>
+    <path d="M199 731 H174 V788 H256 V805"/>
+    <path d="M641 731 H666 V788 H584 V805"/>
+    <path d="M584 896 H750 V638 H604"/>
+  </g>
+  <circle cx="584" cy="896" r="2.6" fill="#161616"/>
+  <g fill="#161616" font-family="Source Han Sans CN, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400">
+    <g font-size="19" text-anchor="middle">
+      <text x="420" y="49">开始考试排名</text>
+      <text x="420" y="114">参数与查询权限均有效？</text>
+      <text x="843" y="125">抛出业务异常</text>
+      <text x="420" y="203">读取并筛选单场考试成绩</text>
+      <text x="420" y="287">筛选六科齐全的记录并取排名值</text>
+      <text x="420" y="380">按所选范围分组</text>
+      <text x="420" y="475">还有待处理的分组？</text>
+      <text x="837" y="475">返回排名结果</text>
+      <text x="420" y="549">对当前组排序</text>
+      <text x="420" y="644">组内还有待排名的学生？</text>
+      <text x="420" y="728">本条与上一条排名值相同？</text>
+      <text x="256" y="833">沿用上一条名次</text>
+      <text x="584" y="833">当前位置作为名次</text>
+    </g>
+    <g font-size="15" text-anchor="middle">
+      <text x="420" y="134">检查考试、范围和排名科目</text>
+      <text x="420" y="224">按年级筛选，班级排名再按班级筛选</text>
+      <text x="420" y="308">选择总分或指定科目成绩，缺考的 0 分计入</text>
+      <text x="420" y="401">年级排名按年级，班级排名按年级加班级</text>
+      <text x="420" y="571">排名值降序，同分按学号升序展示</text>
+      <text x="420" y="749">当前组的第一条按「否」处理</text>
+      <text x="256" y="854">同分并列</text>
+      <text x="584" y="854">位置从 1 开始</text>
+    </g>
+    <g font-size="14">
+      <text x="671" y="109">否</text>
+      <text x="432" y="169">是</text>
+      <text x="649" y="460">否</text>
+      <text x="432" y="516">是</text>
+      <text x="110" y="629">否，结束当前组</text>
+      <text x="432" y="686">是</text>
+      <text x="153" y="722">是</text>
+      <text x="658" y="722">否</text>
+      <text x="764" y="778">处理组内下一条</text>
+      <text x="353" y="887">同分跳位示例 1、1、3</text>
+    </g>
+  </g>
+</svg>
